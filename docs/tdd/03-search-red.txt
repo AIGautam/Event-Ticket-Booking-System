@@ -1,0 +1,142 @@
+$ npm test -w backend -- 
+run at 2026-12-11 10:58:16 +0530
+
+> backend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>/backend
+
+(node:1290) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1311) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/search.test.ts (18 tests | 18 failed) 4509ms
+   ❯ GET /api/events/search (18)
+     × requires a token 326ms
+     × returns all upcoming events when no filter is given 302ms
+     × filters by name (partial, any case) 267ms
+     × filters by venue (partial) 274ms
+     × filters by category (whole value, any case) 249ms
+     × filters by start date 185ms
+     × filters by end date, including that whole day 184ms
+     × filters by date-time range 276ms
+     × filters by minimum price 273ms
+     × filters by price range, inclusive 307ms
+     × filters by several filters together 304ms
+     × filters by wildcard characters literally 266ms
+     × filters by SQL-looking text safely 227ms
+     × hides started events unless includePast is true 232ms
+     × rejects a bad date 202ms
+     × rejects a bad price 196ms
+     × rejects a reversed price range 209ms
+     × rejects a reversed date range 227ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/search.test.ts > GET /api/events/search > requires a token
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/search.test.ts:32:62
+     30| describe('GET /api/events/search', () => {
+     31|   it('requires a token', async () => {
+     32|     expect((await ctx.api.get('/api/events/search')).status).toBe(401);
+       |                                                              ^
+     33|   });
+     34|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/search.test.ts > GET /api/events/search > returns all upcoming events when no filter is given
+TypeError: (intermediate value).body.map is not a function
+ ❯ codes tests/search.test.ts:28:30
+     26|   ctx.api.get('/api/events/search').query(query).set('Authorization', …
+     27| const codes = async (query: Record<string, string>) =>
+     28|   (await search(query)).body.map((e: { eventCode: string }) => e.event…
+       |                              ^
+     29|
+     30| describe('GET /api/events/search', () => {
+ ❯ tests/search.test.ts:36:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by name (partial, any case)
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by venue (partial)
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by category (whole value, any case)
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by start date
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by end date, including that whole day
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by date-time range
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by minimum price
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by price range, inclusive
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by several filters together
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by wildcard characters literally
+ FAIL  tests/search.test.ts > GET /api/events/search > filters by SQL-looking text safely
+TypeError: (intermediate value).body.map is not a function
+ ❯ codes tests/search.test.ts:28:30
+     26|   ctx.api.get('/api/events/search').query(query).set('Authorization', …
+     27| const codes = async (query: Record<string, string>) =>
+     28|   (await search(query)).body.map((e: { eventCode: string }) => e.event…
+       |                              ^
+     29|
+     30| describe('GET /api/events/search', () => {
+ ❯ tests/search.test.ts:52:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/search.test.ts > GET /api/events/search > hides started events unless includePast is true
+TypeError: (intermediate value).body.map is not a function
+ ❯ codes tests/search.test.ts:28:30
+     26|   ctx.api.get('/api/events/search').query(query).set('Authorization', …
+     27| const codes = async (query: Record<string, string>) =>
+     28|   (await search(query)).body.map((e: { eventCode: string }) => e.event…
+       |                              ^
+     29|
+     30| describe('GET /api/events/search', () => {
+ ❯ tests/search.test.ts:57:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/search.test.ts > GET /api/events/search > rejects a bad date
+ FAIL  tests/search.test.ts > GET /api/events/search > rejects a bad price
+ FAIL  tests/search.test.ts > GET /api/events/search > rejects a reversed price range
+ FAIL  tests/search.test.ts > GET /api/events/search > rejects a reversed date range
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/search.test.ts:68:24
+     66|   ])('rejects %s', async (_label, query) => {
+     67|     const res = await search(query);
+     68|     expect(res.status).toBe(400);
+       |                        ^
+     69|     expect(res.body.error).toBeTruthy();
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  18 failed | 42 passed (60)
+   Start at  10:58:17
+   Duration  12.71s (tests 94%, import 5%, transform 1%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path <repo>/backend
+npm error workspace backend@1.0.0
+npm error location <repo>/backend
+npm error command failed
+npm error command sh -c vitest run
+exit code: 1
