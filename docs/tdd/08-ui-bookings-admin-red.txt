@@ -1,0 +1,2013 @@
+$ npm test -w frontend -- 
+run at 2026-12-11 11:04:51 +0530
+
+> frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>/frontend
+
+ ❯ tests/admin.test.tsx (6 tests | 5 failed) 556ms
+   ❯ admin page (6)
+     × creates an event 48ms
+     × keeps what was typed and explains a duplicate code 22ms
+     × edits an event without overwriting its seat count 89ms
+     × adds seats 48ms
+     × deletes after confirmation 61ms
+ ❯ tests/bookings.test.tsx (4 tests | 4 failed) 4138ms
+   ❯ My Bookings page (4)
+     × offers Cancel only for confirmed bookings of events that have not started 1075ms
+     × cancels after confirmation and shows the new status 1022ms
+     × does nothing if the confirmation is dismissed 1017ms
+     × shows the server error when cancelling fails 1022ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/admin.test.tsx > admin page > creates an event
+TestingLibraryElementError: Unable to find a label with the text of: Event code
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<p>[39m
+          [0mLoading events…[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ fillEventForm tests/admin.test.tsx:9:24
+      7|
+      8| async function fillEventForm(ui: ReturnType<typeof renderApp>) {
+      9|   await ui.type(screen.getByLabelText('Event code'), 'NEW-1');
+       |                        ^
+     10|   await ui.type(screen.getByLabelText('Name'), 'New Show');
+     11|   await ui.type(screen.getByLabelText('Venue'), 'Hall B');
+ ❯ tests/admin.test.tsx:27:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/admin.test.tsx > admin page > keeps what was typed and explains a duplicate code
+TestingLibraryElementError: Unable to find a label with the text of: Event code
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/admin"[39m
+            [36m>[39m
+              [0mAdmin[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<p>[39m
+          [0mLoading events…[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ fillEventForm tests/admin.test.tsx:9:24
+      7|
+      8| async function fillEventForm(ui: ReturnType<typeof renderApp>) {
+      9|   await ui.type(screen.getByLabelText('Event code'), 'NEW-1');
+       |                        ^
+     10|   await ui.type(screen.getByLabelText('Name'), 'New Show');
+     11|   await ui.type(screen.getByLabelText('Venue'), 'Hall B');
+ ❯ tests/admin.test.tsx:46:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/admin.test.tsx > admin page > edits an event without overwriting its seat count
+TypeError: Expected container to be an Element, a Document or a DocumentFragment but got null.
+ ❯ checkContainerType ../node_modules/@testing-library/dom/dist/helpers.js:61:11
+ ❯ queryAllByRole ../node_modules/@testing-library/dom/dist/queries/role.js:34:35
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:74:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/admin.test.tsx:56:53
+     54|     const calls = mockApi({ ...list, 'PUT /api/events/1': { body: even…
+     55|     const ui = renderApp('/admin', admin);
+     56|     await ui.click(within(await row('Sample Show')).getByRole('button'…
+       |                                                     ^
+     57|     expect(screen.getByLabelText('Event code')).toHaveValue('SHOW-1');
+     58|     expect(screen.queryByLabelText('Available seats')).not.toBeInTheDo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/admin.test.tsx > admin page > adds seats
+TypeError: Expected container to be an Element, a Document or a DocumentFragment but got null.
+ ❯ checkContainerType ../node_modules/@testing-library/dom/dist/helpers.js:61:11
+ ❯ queryAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:48:35
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:100:15
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/admin.test.tsx:74:32
+     72|     const ui = renderApp('/admin', admin);
+     73|     const item = await row('Sample Show');
+     74|     await ui.type(within(item).getByLabelText('Seats to add'), '50');
+       |                                ^
+     75|     await ui.click(within(item).getByRole('button', { name: 'Add seats…
+     76|     expect(await screen.findByRole('status')).toHaveTextContent('Added…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/admin.test.tsx > admin page > deletes after confirmation
+TypeError: Expected container to be an Element, a Document or a DocumentFragment but got null.
+ ❯ checkContainerType ../node_modules/@testing-library/dom/dist/helpers.js:61:11
+ ❯ queryAllByRole ../node_modules/@testing-library/dom/dist/queries/role.js:34:35
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:74:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/admin.test.tsx:84:53
+     82|     const calls = mockApi({ ...list, 'DELETE /api/events/1': { status:…
+     83|     const ui = renderApp('/admin', admin);
+     84|     await ui.click(within(await row('Sample Show')).getByRole('button'…
+       |                                                     ^
+     85|     expect(await screen.findByRole('status')).toHaveTextContent('Event…
+     86|     expect(calls.some((c) => c.method === 'DELETE')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/bookings.test.tsx > My Bookings page > offers Cancel only for confirmed bookings of events that have not started
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ row tests/bookings.test.tsx:14:51
+     12|   ...patch,
+     13| });
+     14| const row = async (name: string) => (await screen.findByRole('heading'…
+       |                                                   ^
+     15|
+     16| describe('My Bookings page', () => {
+ ❯ tests/bookings.test.tsx:28:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/bookings.test.tsx > My Bookings page > cancels after confirmation and shows the new status
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ row tests/bookings.test.tsx:14:51
+     12|   ...patch,
+     13| });
+     14| const row = async (name: string) => (await screen.findByRole('heading'…
+       |                                                   ^
+     15|
+     16| describe('My Bookings page', () => {
+ ❯ tests/bookings.test.tsx:44:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/bookings.test.tsx > My Bookings page > does nothing if the confirmation is dismissed
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ row tests/bookings.test.tsx:14:51
+     12|   ...patch,
+     13| });
+     14| const row = async (name: string) => (await screen.findByRole('heading'…
+       |                                                   ^
+     15|
+     16| describe('My Bookings page', () => {
+ ❯ tests/bookings.test.tsx:53:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/bookings.test.tsx > My Bookings page > shows the server error when cancelling fails
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen pb-28"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"bg-indigo-950 text-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"mr-auto text-xl font-black tracking-tight"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [0mMarquee[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold bg-white/15 text-white"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0mEvents[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-lg px-3 py-2 text-sm font-semibold text-indigo-100 hover:bg-white/10"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/bookings"[39m
+            [36m>[39m
+              [0mMy Bookings[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn text-indigo-100 hover:bg-white/10"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mLog out[0m
+            [36m</button>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-5xl px-4 py-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"mb-4 text-2xl font-bold"[39m
+        [36m>[39m
+          [0mUpcoming events[0m
+        [36m</h1>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Search events"[39m
+          [33mclass[39m=[32m"card mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mName[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"name"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mVenue[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"venue"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mCategory[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"category"[39m
+              [33mtype[39m=[32m"text"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mFrom date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"from"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mTo date[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mname[39m=[32m"to"[39m
+              [33mtype[39m=[32m"date"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMin price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"minPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"field"[39m
+          [36m>[39m
+            [0mMax price[0m
+            [36m<input[39m
+              [33mclass[39m=[32m"input"[39m
+              [33mmin[39m=[32m"0"[39m
+              [33mname[39m=[32m"maxPrice"[39m
+              [33mstep[39m=[32m"0.01"[39m
+              [33mtype[39m=[32m"number"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"flex items-center gap-2 self-end py-2 text-sm"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"size-4"[39m
+              [33mname[39m=[32m"includePast"[39m
+              [33mtype[39m=[32m"checkbox"[39m
+              [33mvalue[39m=[32m"true"[39m
+            [36m/>[39m
+            [0mShow started events[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 sm:col-span-2 lg:col-span-4"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+            [36m>[39m
+              [0mSearch[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-secondary"[39m
+              [33mtype[39m=[32m"reset"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2 lg:grid-cols-3"[39m
+        [36m/>[39m
+      [36m</main>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-lg items-start gap-3 rounded-lg border p-4 shadow-lg border-red-300 bg-red-50 text-red-900"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"flex-1 text-sm font-medium"[39m
+        [36m>[39m
+          [0mNo mock[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dismiss message"[39m
+          [33mclass[39m=[32m"cursor-pointer text-lg leading-none"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m×[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ row tests/bookings.test.tsx:14:51
+     12|   ...patch,
+     13| });
+     14| const row = async (name: string) => (await screen.findByRole('heading'…
+       |                                                   ^
+     15|
+     16| describe('My Bookings page', () => {
+ ❯ tests/bookings.test.tsx:64:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  9 failed | 15 passed (24)
+   Start at  11:04:52
+   Duration  12.60s (tests 64%, environment 25%, setup 5%, import 5%, transform 2%)
+
+    Isolate  4 workers spawned · ~892ms startup each (spawn + environment, per file)
+             at least ~2.68s faster with isolate: false — reuses workers across files instead of one per file
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path <repo>/frontend
+npm error workspace frontend@1.0.0
+npm error location <repo>/frontend
+npm error command failed
+npm error command sh -c vitest run
+exit code: 1
