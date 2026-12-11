@@ -1,0 +1,258 @@
+$ npm test -w backend -- 
+run at 2026-12-11 10:59:29 +0530
+
+> backend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>/backend
+
+(node:1562) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1577) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/booking.test.ts (24 tests | 20 failed) 4748ms
+   ❯ POST /api/events/:id/add-seats (8)
+     × adds seats 333ms
+     × is forbidden for normal users 192ms
+     × rejects seats = 0 204ms
+     × rejects seats = -3 211ms
+     × rejects seats = 1.5 213ms
+     × rejects seats = "10" 200ms
+     × rejects seats = null 180ms
+   ❯ POST /api/events/:id/book (13)
+     × stores the booking and reduces available seats 177ms
+     × allows booking exactly the remaining seats, then reports sold out 176ms
+     × rejects tickets = 0 and keeps the seats 180ms
+     × rejects tickets = -1 and keeps the seats 176ms
+     × rejects tickets = 2.5 and keeps the seats 189ms
+     × rejects tickets = "2" and keeps the seats 177ms
+     × rejects tickets = null and keeps the seats 178ms
+     × rejects tickets = undefined and keeps the seats 177ms
+     × rejects more tickets than available and keeps the seats 181ms
+     × rejects an event that has just started 183ms
+     × rejects an event that is in the past 178ms
+     × never oversells under simultaneous requests 217ms
+   ❯ events that have bookings (3)
+     × cannot be deleted while upcoming with confirmed bookings 215ms
+(node:1584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1591) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > adds seats
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/booking.test.ts:24:24
+     22|   it('adds seats', async () => {
+     23|     const res = await addSeats({ seats: 50 });
+     24|     expect(res.status).toBe(200);
+       |                        ^
+     25|     expect(res.body.availableSeats).toBe(55);
+     26|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > is forbidden for normal users
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/booking.test.ts:29:58
+     27|
+     28|   it('is forbidden for normal users', async () => {
+     29|     expect((await addSeats({ seats: 50 }, user)).status).toBe(403);
+       |                                                          ^
+     30|     expect(await seatsLeft(ctx, user, eventId)).toBe(5);
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = 0
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = -3
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = 1.5
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = "10"
+ FAIL  tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = null
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/booking.test.ts:34:48
+     32|
+     33|   it.each([0, -3, 1.5, '10', null])('rejects seats = %j', async (seats…
+     34|     expect((await addSeats({ seats })).status).toBe(400);
+       |                                                ^
+     35|     expect(await seatsLeft(ctx, user, eventId)).toBe(5);
+     36|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > stores the booking and reduces available seats
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ tests/booking.test.ts:46:24
+     44|   it('stores the booking and reduces available seats', async () => {
+     45|     const res = await book({ tickets: 3 });
+     46|     expect(res.status).toBe(201);
+       |                        ^
+     47|     expect(res.body).toMatchObject({
+     48|       eventId,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > allows booking exactly the remaining seats, then reports sold out
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ tests/booking.test.ts:59:49
+     57|
+     58|   it('allows booking exactly the remaining seats, then reports sold ou…
+     59|     expect((await book({ tickets: 5 })).status).toBe(201);
+       |                                                 ^
+     60|     const res = await book({ tickets: 1 });
+     61|     expect(res.status).toBe(409);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = 0 and keeps the seats
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = -1 and keeps the seats
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = 2.5 and keeps the seats
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = "2" and keeps the seats
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = null and keeps the seats
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = undefined and keeps the seats
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/booking.test.ts:68:24
+     66|   it.each([0, -1, 2.5, '2', null, undefined])('rejects tickets = %j an…
+     67|     const res = await book({ tickets });
+     68|     expect(res.status).toBe(400);
+       |                        ^
+     69|     expect(res.body.error).toMatch(/whole number/i);
+     70|     expect(await seatsLeft(ctx, user, eventId)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects more tickets than available and keeps the seats
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/booking.test.ts:75:24
+     73|   it('rejects more tickets than available and keeps the seats', async …
+     74|     const res = await book({ tickets: 6 });
+     75|     expect(res.status).toBe(409);
+       |                        ^
+     76|     expect(res.body.error).toMatch(/only 5/i);
+     77|     expect(await seatsLeft(ctx, user, eventId)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects an event that has just started
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > rejects an event that is in the past
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/booking.test.ts:86:24
+     84|     ctx.setNow(time);
+     85|     const res = await book({ tickets: 1 });
+     86|     expect(res.status).toBe(409);
+       |                        ^
+     87|     expect(res.body.error).toMatch(/started/i);
+     88|     expect(await seatsLeft(ctx, user, eventId)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/booking.test.ts > POST /api/events/:id/book > never oversells under simultaneous requests
+AssertionError: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/booking.test.ts:98:53
+     96|   it('never oversells under simultaneous requests', async () => {
+     97|     const results = await Promise.all(Array.from({ length: 8 }, () => …
+     98|     expect(results.filter((r) => r.status === 201)).toHaveLength(5);
+       |                                                     ^
+     99|     expect(await seatsLeft(ctx, user, eventId)).toBe(0);
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/booking.test.ts > events that have bookings > cannot be deleted while upcoming with confirmed bookings
+AssertionError: expected 204 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 204
+
+ ❯ tests/booking.test.ts:109:24
+    107|     await book({ tickets: 1 });
+    108|     const res = await remove();
+    109|     expect(res.status).toBe(409);
+       |                        ^
+    110|     expect(res.body.error).toMatch(/confirmed bookings/i);
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  20 failed | 64 passed (84)
+   Start at  10:59:29
+   Duration  18.18s (tests 95%, import 4%, transform 1%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path <repo>/backend
+npm error workspace backend@1.0.0
+npm error location <repo>/backend
+npm error command failed
+npm error command sh -c vitest run
+exit code: 1

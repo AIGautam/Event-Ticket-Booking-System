@@ -33,3 +33,26 @@ export async function makeAdmin(ctx: Ctx, email = 'admin@example.com') {
   ctx.db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run(email);
   return account;
 }
+
+export const sampleEvent = {
+  eventCode: 'SHOW-1',
+  name: 'Sample Show',
+  venue: 'Main Hall',
+  category: 'Theatre',
+  startsAt: '2030-02-01T18:00:00.000Z',
+  price: 19.99,
+  availableSeats: 5,
+};
+
+export async function createEvent(ctx: Ctx, adminAuth: string, patch: object = {}) {
+  const res = await ctx.api
+    .post('/api/events')
+    .set('Authorization', adminAuth)
+    .send({ ...sampleEvent, ...patch });
+  return res.body as typeof sampleEvent & { id: number };
+}
+
+export async function seatsLeft(ctx: Ctx, auth: string, id: number): Promise<number> {
+  const res = await ctx.api.get('/api/events/search').query({ includePast: 'true' }).set('Authorization', auth);
+  return res.body.find((e: { id: number }) => e.id === id).availableSeats;
+}
