@@ -24,3 +24,13 @@ export interface EventRow {
   price_cents: number;
   available_seats: number;
 }
+
+export interface BookingRow {
+  id: number;
+  user_id: number;
+  event_id: number;
+  tickets: number;
+  total_cents: number;
+  booked_at: string;
+  status: 'confirmed' | 'cancelled';
+}

@@ -1,8 +1,10 @@
 import { type RequestHandler, Router } from 'express';
+import { toBooking } from './bookingRepository.js';
+import { transaction } from './db.js';
 import { eventRepository, toEvent } from './eventRepository.js';
 import { buildSearch } from './search.js';
-import type { AppDeps, EventRow } from './types.js';
-import { parseEvent } from './validation.js';
+import type { AppDeps, BookingRow, EventRow, UserRow } from './types.js';
+import { isCount, parseEvent } from './validation.js';
 
 export function eventRouter({ db, now }: AppDeps, adminOnly: RequestHandler) {
   const router = Router();
@@ -62,8 +64,55 @@ export function eventRouter({ db, now }: AppDeps, adminOnly: RequestHandler) {
   router.delete('/:id', adminOnly, (req, res) => {
     const existing = findEvent(req.params.id);
     if (!existing) return void res.status(404).json({ error: 'Event not found' });
+    const confirmed = db
+      .prepare("SELECT 1 FROM bookings WHERE event_id = ? AND status = 'confirmed'")
+      .get(existing.id);
+    if (confirmed && existing.starts_at > now().toISOString()) {
+      return void res.status(409).json({ error: 'This upcoming event has confirmed bookings and cannot be deleted' });
+    }
     db.prepare('UPDATE events SET deleted_at = ? WHERE id = ?').run(now().toISOString(), existing.id);
     res.status(204).end();
+  });
+
+  router.post('/:id/add-seats', adminOnly, (req, res) => {
+    const seats: unknown = req.body?.seats;
+    if (!isCount(seats) || seats < 1) {
+      return void res.status(400).json({ error: 'seats must be a whole number of at least 1' });
+    }
+    const existing = findEvent(req.params.id);
+    if (!existing) return void res.status(404).json({ error: 'Event not found' });
+    if (!isCount(existing.available_seats + seats)) {
+      return void res.status(400).json({ error: 'An event cannot have more than 1,000,000 available seats' });
+    }
+    db.prepare('UPDATE events SET available_seats = available_seats + ? WHERE id = ?').run(seats, existing.id);
+    res.json(toEvent(findEvent(existing.id)!));
+  });
+
+  router.post('/:id/book', (req, res) => {
+    const tickets: unknown = req.body?.tickets;
+    if (!isCount(tickets) || tickets < 1) {
+      return void res.status(400).json({ error: 'tickets must be a whole number of at least 1' });
+    }
+    const user = res.locals.user as UserRow;
+
+    const outcome = transaction(db, () => {
+      const event = findEvent(req.params.id);
+      if (!event) return { status: 404, error: 'Event not found' };
+      const bookedAt = now().toISOString();
+      if (event.starts_at <= bookedAt) return { status: 409, error: 'This event has already started' };
+      if (event.available_seats === 0) return { status: 409, error: 'This event is sold out' };
+      if (tickets > event.available_seats) {
+        return { status: 409, error: `Only ${event.available_seats} seat(s) are available` };
+      }
+      db.prepare('UPDATE events SET available_seats = available_seats - ? WHERE id = ?').run(tickets, event.id);
+      const { lastInsertRowid } = db
+        .prepare('INSERT INTO bookings (user_id, event_id, tickets, total_cents, booked_at) VALUES (?, ?, ?, ?, ?)')
+        .run(user.id, event.id, tickets, event.price_cents * tickets, bookedAt);
+      const row = db.prepare('SELECT * FROM bookings WHERE id = ?').get(lastInsertRowid) as unknown as BookingRow;
+      return { status: 201, booking: toBooking(row) };
+    });
+
+    res.status(outcome.status).json(outcome.booking ?? { error: outcome.error });
   });
 
   return router;
