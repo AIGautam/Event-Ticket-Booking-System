@@ -1,0 +1,309 @@
+$ npm test -w backend -- 
+run at 2026-12-11 10:57:19 +0530
+
+> backend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>/backend
+
+(node:1140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/events.test.ts (30 tests | 29 failed) 7112ms
+   ❯ permissions (9)
+     × get /api/events requires a token 332ms
+     × post /api/events requires a token 203ms
+     × put /api/events/1 requires a token 189ms
+     × delete /api/events/1 requires a token 243ms
+     × post /api/events is forbidden for normal users 204ms
+     × put /api/events/1 is forbidden for normal users 190ms
+     × delete /api/events/1 is forbidden for normal users 257ms
+     × rejects a token signed with another secret 321ms
+     × takes the role from the database, not from the token claim 271ms
+   ❯ creating and listing events (15)
+     × creates an event with every required field 323ms
+     × lists only upcoming events, soonest first 282ms
+     × rejects blank name 330ms
+     × rejects missing venue 273ms
+     × rejects blank category 191ms
+     × rejects blank event code 182ms
+     × rejects unparseable date 197ms
+     × rejects date without a time zone 181ms
+     × rejects impossible date 192ms
+     × rejects past date 219ms
+     × rejects negative price 182ms
+     × rejects price with three decimals 179ms
+     × rejects price as text 186ms
+     × rejects fractional seats 181ms
+     × rejects negative seats 237ms
+   ❯ unique event codes (3)
+     × rejects a duplicate code on create, ignoring case and spaces 173ms
+     × rejects changing a code to one used by another event 257ms
+     × lets an event keep its own code when updated 322ms
+   ❯ updating and deleting (3)
+     × keeps the seat count when an update omits it 275ms
+     × deletes an event and frees its code 207ms
+(node:1154) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/events.test.ts > permissions > get /api/events requires a token
+ FAIL  tests/events.test.ts > permissions > post /api/events requires a token
+ FAIL  tests/events.test.ts > permissions > put /api/events/1 requires a token
+ FAIL  tests/events.test.ts > permissions > delete /api/events/1 requires a token
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/events.test.ts:36:24
+     34|   ] as const)('%s %s requires a token', async (method, url) => {
+     35|     const res = await ctx.api[method](url);
+     36|     expect(res.status).toBe(401);
+       |                        ^
+     37|   });
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/events.test.ts > permissions > post /api/events is forbidden for normal users
+ FAIL  tests/events.test.ts > permissions > put /api/events/1 is forbidden for normal users
+ FAIL  tests/events.test.ts > permissions > delete /api/events/1 is forbidden for normal users
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/events.test.ts:45:24
+     43|   ] as const)('%s %s is forbidden for normal users', async (method, ur…
+     44|     const res = await ctx.api[method](url).set('Authorization', user).…
+     45|     expect(res.status).toBe(403);
+       |                        ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/events.test.ts > permissions > rejects a token signed with another secret
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/events.test.ts:51:24
+     49|     const forged = jwt.sign({ role: 'admin' }, 'another-secret', { sub…
+     50|     const res = await create(concert, `Bearer ${forged}`);
+     51|     expect(res.status).toBe(401);
+       |                        ^
+     52|   });
+     53|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/events.test.ts > permissions > takes the role from the database, not from the token claim
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/events.test.ts:57:24
+     55|     const claimsAdmin = jwt.sign({ role: 'admin' }, JWT_SECRET, { subj…
+     56|     const res = await create(concert, `Bearer ${claimsAdmin}`);
+     57|     expect(res.status).toBe(403);
+       |                        ^
+     58|   });
+     59| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/events.test.ts > creating and listing events > creates an event with every required field
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ tests/events.test.ts:64:24
+     62|   it('creates an event with every required field', async () => {
+     63|     const res = await create();
+     64|     expect(res.status).toBe(201);
+       |                        ^
+     65|     expect(res.body).toEqual({ id: expect.any(Number), ...concert });
+     66|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/events.test.ts > creating and listing events > lists only upcoming events, soonest first
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/events.test.ts:75:24
+     73|
+     74|     const res = await ctx.api.get('/api/events').set('Authorization', …
+     75|     expect(res.status).toBe(200);
+       |                        ^
+     76|     expect(res.body.map((e: { eventCode: string }) => e.eventCode)).to…
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/events.test.ts > creating and listing events > rejects blank name
+ FAIL  tests/events.test.ts > creating and listing events > rejects missing venue
+ FAIL  tests/events.test.ts > creating and listing events > rejects blank category
+ FAIL  tests/events.test.ts > creating and listing events > rejects blank event code
+ FAIL  tests/events.test.ts > creating and listing events > rejects unparseable date
+ FAIL  tests/events.test.ts > creating and listing events > rejects date without a time zone
+ FAIL  tests/events.test.ts > creating and listing events > rejects impossible date
+ FAIL  tests/events.test.ts > creating and listing events > rejects past date
+ FAIL  tests/events.test.ts > creating and listing events > rejects negative price
+ FAIL  tests/events.test.ts > creating and listing events > rejects price with three decimals
+ FAIL  tests/events.test.ts > creating and listing events > rejects price as text
+ FAIL  tests/events.test.ts > creating and listing events > rejects fractional seats
+ FAIL  tests/events.test.ts > creating and listing events > rejects negative seats
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/events.test.ts:95:24
+     93|   ])('rejects %s', async (_label, patch) => {
+     94|     const res = await create({ ...concert, ...patch });
+     95|     expect(res.status).toBe(400);
+       |                        ^
+     96|     expect(res.body.error).toBeTruthy();
+     97|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/events.test.ts > unique event codes > rejects a duplicate code on create, ignoring case and spaces
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/events.test.ts:104:24
+    102|     await create();
+    103|     const res = await create({ ...concert, eventCode: '  rock-2030 ' }…
+    104|     expect(res.status).toBe(409);
+       |                        ^
+    105|     expect(res.body.error).toMatch(/event code/i);
+    106|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/events.test.ts > unique event codes > rejects changing a code to one used by another event
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/events.test.ts:115:24
+    113|       .set('Authorization', admin)
+    114|       .send({ ...concert, eventCode: 'ROCK-2030' });
+    115|     expect(res.status).toBe(409);
+       |                        ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/events.test.ts > unique event codes > lets an event keep its own code when updated
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/events.test.ts:124:24
+    122|       .set('Authorization', admin)
+    123|       .send({ ...concert, name: 'Renamed' });
+    124|     expect(res.status).toBe(200);
+       |                        ^
+    125|     expect(res.body.name).toBe('Renamed');
+    126|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/events.test.ts > updating and deleting > keeps the seat count when an update omits it
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/events.test.ts:134:24
+    132|     const { availableSeats: _omitted, ...details } = concert;
+    133|     const res = await ctx.api.put(`/api/events/${created.body.id}`).se…
+    134|     expect(res.status).toBe(200);
+       |                        ^
+    135|     expect(res.body.availableSeats).toBe(100);
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/events.test.ts > updating and deleting > deletes an event and frees its code
+AssertionError: expected 404 to be 204 // Object.is equality
+
+- Expected
++ Received
+
+- 204
++ 404
+
+ ❯ tests/events.test.ts:149:24
+    147|     const created = await create();
+    148|     const res = await ctx.api.delete(`/api/events/${created.body.id}`)…
+    149|     expect(res.status).toBe(204);
+       |                        ^
+    150|     const list = await ctx.api.get('/api/events').set('Authorization',…
+    151|     expect(list.body).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  29 failed | 13 passed (42)
+   Start at  10:57:20
+   Duration  9.11s (tests 95%, import 4%, transform 2%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path <repo>/backend
+npm error workspace backend@1.0.0
+npm error location <repo>/backend
+npm error command failed
+npm error command sh -c vitest run
+exit code: 1
