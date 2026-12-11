@@ -1,7 +1,9 @@
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { Notice } from './components/Notice';
 import { AppProvider, useApp } from './context';
+import { AdminPage } from './pages/AdminPage';
 import { AuthPage } from './pages/AuthPage';
+import { BookingsPage } from './pages/BookingsPage';
 import { EventsPage } from './pages/EventsPage';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -41,6 +43,8 @@ function Layout() {
           {session ? (
             <>
               <Route path="/" element={<EventsPage />} />
+              <Route path="/bookings" element={<BookingsPage />} />
+              {session.user.role === 'admin' && <Route path="/admin" element={<AdminPage />} />}
               <Route path="*" element={<Navigate to="/" replace />} />
             </>
           ) : (
