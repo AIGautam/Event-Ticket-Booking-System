@@ -1,0 +1,23 @@
+$ python3 scripts/e2e.py
+run at 2026-12-11 19:20:12 +0530 with Node v22.23.5
+PASS  register, then see six upcoming events and no Admin link
+PASS  sold-out event has booking disabled
+PASS  search by venue and price, then clear
+PASS  too many tickets is refused and seats are unchanged
+PASS  booking 3 tickets reduces seats from 40 to 37
+PASS  cancel restores seats and removes the Cancel button
+PASS  a normal user visiting /admin is redirected
+PASS  admin creates an event
+PASS  duplicate event code on create is refused
+PASS  duplicate event code on update is refused
+PASS  admin edits an event; seats and time are preserved
+PASS  admin adds 50 seats
+PASS  admin deletes an event
+PASS  an upcoming event with a confirmed booking cannot be deleted
+PASS  started events are hidden by default and cannot be booked when shown
+PASS  data and login survive a server restart
+PASS  no horizontal scrolling at 375px width
+PASS  no uncaught JavaScript errors
+
+18 checks passed
+exit code: 0

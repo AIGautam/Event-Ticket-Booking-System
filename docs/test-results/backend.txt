@@ -1,0 +1,127 @@
+$ npm test -w backend -- --reporter=verbose --coverage.enabled=false
+run at 2026-12-11 19:19:46 +0530 with Node v22.23.5
+
+> backend@1.0.0 test
+> vitest run --reporter=verbose --coverage.enabled=false
+
+
+ RUN  v5.1.2 <repo>/backend
+
+(node:2276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/events.test.ts > permissions > get /api/events requires a token 165ms
+ ✓ tests/events.test.ts > permissions > post /api/events requires a token 137ms
+ ✓ tests/events.test.ts > permissions > put /api/events/1 requires a token 138ms
+ ✓ tests/events.test.ts > permissions > delete /api/events/1 requires a token 137ms
+ ✓ tests/events.test.ts > permissions > post /api/events is forbidden for normal users 138ms
+ ✓ tests/events.test.ts > permissions > put /api/events/1 is forbidden for normal users 138ms
+ ✓ tests/events.test.ts > permissions > delete /api/events/1 is forbidden for normal users 136ms
+ ✓ tests/events.test.ts > permissions > rejects a token signed with another secret 136ms
+ ✓ tests/events.test.ts > permissions > takes the role from the database, not from the token claim 136ms
+ ✓ tests/events.test.ts > creating and listing events > creates an event with every required field 137ms
+ ✓ tests/events.test.ts > creating and listing events > lists only upcoming events, soonest first 139ms
+ ✓ tests/events.test.ts > creating and listing events > rejects blank name 137ms
+ ✓ tests/events.test.ts > creating and listing events > rejects missing venue 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects blank category 135ms
+ ✓ tests/events.test.ts > creating and listing events > rejects blank event code 135ms
+ ✓ tests/events.test.ts > creating and listing events > rejects unparseable date 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects date without a time zone 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects impossible date 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects past date 138ms
+ ✓ tests/events.test.ts > creating and listing events > rejects negative price 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects price with three decimals 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects price as text 135ms
+ ✓ tests/events.test.ts > creating and listing events > rejects fractional seats 136ms
+ ✓ tests/events.test.ts > creating and listing events > rejects negative seats 135ms
+ ✓ tests/events.test.ts > unique event codes > rejects a duplicate code on create, ignoring case and spaces 137ms
+ ✓ tests/events.test.ts > unique event codes > rejects changing a code to one used by another event 141ms
+ ✓ tests/events.test.ts > unique event codes > lets an event keep its own code when updated 137ms
+ ✓ tests/events.test.ts > updating and deleting > keeps the seat count when an update omits it 137ms
+ ✓ tests/events.test.ts > updating and deleting > returns 404 for an unknown or malformed id 138ms
+ ✓ tests/events.test.ts > updating and deleting > deletes an event and frees its code 139ms
+(node:2290) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > adds seats 178ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > is forbidden for normal users 142ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = 0 141ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = -3 139ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = 1.5 141ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = "10" 140ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > rejects seats = null 138ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/add-seats > returns 404 for an unknown event 137ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > stores the booking and reduces available seats 139ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > allows booking exactly the remaining seats, then reports sold out 140ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = 0 and keeps the seats 144ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = -1 and keeps the seats 137ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = 2.5 and keeps the seats 138ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = "2" and keeps the seats 137ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = null and keeps the seats 137ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects tickets = undefined and keeps the seats 138ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects more tickets than available and keeps the seats 139ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects an event that has just started 138ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > rejects an event that is in the past 137ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > requires a token and an existing event 138ms
+ ✓ tests/booking.test.ts > POST /api/events/:id/book > never oversells under simultaneous requests 144ms
+ ✓ tests/booking.test.ts > events that have bookings > cannot be deleted while upcoming with confirmed bookings 139ms
+ ✓ tests/booking.test.ts > events that have bookings > can be deleted once over 137ms
+ ✓ tests/booking.test.ts > events that have bookings > can still have details corrected after starting 136ms
+(node:2297) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/search.test.ts > GET /api/events/search > requires a token 177ms
+ ✓ tests/search.test.ts > GET /api/events/search > returns all upcoming events when no filter is given 144ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by name (partial, any case) 141ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by venue (partial) 141ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by category (whole value, any case) 142ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by start date 140ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by end date, including that whole day 139ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by date-time range 140ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by minimum price 142ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by price range, inclusive 139ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by several filters together 140ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by wildcard characters literally 139ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by SQL-looking text safely 139ms
+ ✓ tests/search.test.ts > GET /api/events/search > hides started events unless includePast is true 142ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects a bad date 140ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects a bad price 139ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects a reversed price range 139ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects a reversed date range 139ms
+(node:2304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/cancel.test.ts > GET /api/bookings/me > lists the current user’s bookings with event details 176ms
+ ✓ tests/cancel.test.ts > GET /api/bookings/me > does not show other users’ bookings 207ms
+ ✓ tests/cancel.test.ts > GET /api/bookings/me > keeps the price paid after the ticket price changes 140ms
+ ✓ tests/cancel.test.ts > GET /api/bookings/me > requires a token 138ms
+ ✓ tests/cancel.test.ts > POST /api/bookings/:id/cancel > marks the booking cancelled and restores the seats 141ms
+ ✓ tests/cancel.test.ts > POST /api/bookings/:id/cancel > only works once 141ms
+ ✓ tests/cancel.test.ts > POST /api/bookings/:id/cancel > is refused for another user and for an admin 208ms
+ ✓ tests/cancel.test.ts > POST /api/bookings/:id/cancel > is refused once the event has started 142ms
+ ✓ tests/cancel.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking and 401 without a token 141ms
+(node:2311) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates a user with the "user" role and returns a JWT 103ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > ignores a role supplied by the client 70ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > never stores the plain-text password 69ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects an email that is already registered, ignoring case 137ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects missing name 3ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects invalid email 2ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects short password 2ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects password over 72 bytes 3ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > returns a JWT for correct credentials 137ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects a wrong password with the same message 136ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects an unknown email with the same message 70ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > answers malformed JSON with a 400 JSON error 4ms
+(node:2318) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/startup.test.ts > configuration > refuses to start without a strong JWT secret 3ms
+ ✓ tests/startup.test.ts > configuration > applies defaults 1ms
+ ✓ tests/startup.test.ts > seeding > creates a working admin account and demo events, only once 247ms
+ ✓ tests/startup.test.ts > seeding > refuses a missing or weak admin password 1ms
+ ✓ tests/startup.test.ts > seeding > does not promote an existing normal account 137ms
+ ✓ tests/startup.test.ts > persistence > keeps data after the database is closed and reopened 73ms
+
+ Test Files  6 passed (6)
+      Tests  99 passed (99)
+   Start at  19:19:46
+   Duration  13.84s (tests 95%, import 4%, transform 1%)
+
+exit code: 0

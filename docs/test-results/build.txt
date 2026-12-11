@@ -1,0 +1,25 @@
+$ npm run build
+run at 2026-12-11 19:20:08 +0530 with Node v22.23.5
+
+> event-ticket-booking@1.0.0 build
+> npm run build -w backend && npm run build -w frontend
+
+
+> backend@1.0.0 build
+> tsc -p tsconfig.build.json
+
+
+> frontend@1.0.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.28 kB
+dist/assets/index-Dfcmmmol.css   18.54 kB │ gzip:  4.08 kB
+dist/assets/index-BpCPAPZC.js   274.13 kB │ gzip: 86.51 kB
+
+✓ built in 182ms
+exit code: 0

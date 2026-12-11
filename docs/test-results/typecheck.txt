@@ -1,0 +1,15 @@
+$ npm run typecheck
+run at 2026-12-11 19:20:05 +0530 with Node v22.23.5
+
+> event-ticket-booking@1.0.0 typecheck
+> npm run typecheck -w backend && npm run typecheck -w frontend
+
+
+> backend@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> frontend@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+exit code: 0

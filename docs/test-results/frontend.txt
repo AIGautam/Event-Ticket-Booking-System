@@ -1,0 +1,44 @@
+$ npm test -w frontend -- --reporter=verbose
+run at 2026-12-11 19:20:00 +0530 with Node v22.23.5
+
+> frontend@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 <repo>/frontend
+
+ ✓ tests/admin.test.tsx > admin page > is not available to normal users 159ms
+ ✓ tests/admin.test.tsx > admin page > creates an event 314ms
+Not implemented: Window's scrollTo() method
+ ✓ tests/admin.test.tsx > admin page > keeps what was typed and explains a duplicate code 226ms
+ ✓ tests/admin.test.tsx > admin page > edits an event without overwriting its seat count 154ms
+ ✓ tests/admin.test.tsx > admin page > adds seats 105ms
+ ✓ tests/admin.test.tsx > admin page > deletes after confirmation 69ms
+ ✓ tests/events.test.tsx > events page > books the chosen quantity, confirms it and reloads seats 203ms
+ ✓ tests/events.test.tsx > events page > shows the server error when booking fails 39ms
+ ✓ tests/events.test.tsx > events page > does not send a quantity of 0 77ms
+ ✓ tests/events.test.tsx > events page > does not send a quantity of 6 66ms
+ ✓ tests/events.test.tsx > events page > does not send a quantity of 1.5 75ms
+ ✓ tests/events.test.tsx > events page > disables booking for sold-out and started events 27ms
+ ✓ tests/events.test.tsx > events page > sends the chosen filters to the search endpoint 186ms
+ ✓ tests/auth.test.tsx > authentication screens > sends signed-out visitors to the login form 130ms
+ ✓ tests/auth.test.tsx > authentication screens > logs in and shows the events page 147ms
+ ✓ tests/auth.test.tsx > authentication screens > shows the server message when login fails 85ms
+ ✓ tests/auth.test.tsx > authentication screens > registers a new account 112ms
+ ✓ tests/auth.test.tsx > authentication screens > shows the Admin link only to admins 14ms
+ ✓ tests/auth.test.tsx > authentication screens > shows the Admin link to an admin and lets them log out 39ms
+ ✓ tests/auth.test.tsx > authentication screens > returns to login when the server rejects the token 26ms
+ ✓ tests/bookings.test.tsx > My Bookings page > offers Cancel only for confirmed bookings of events that have not started 196ms
+ ✓ tests/bookings.test.tsx > My Bookings page > cancels after confirmation and shows the new status 56ms
+ ✓ tests/bookings.test.tsx > My Bookings page > does nothing if the confirmation is dismissed 36ms
+ ✓ tests/bookings.test.tsx > My Bookings page > shows the server error when cancelling fails 38ms
+
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+   Start at  19:20:00
+   Duration  4.82s (tests 58%, environment 26%, setup 7%, import 6%, transform 3%)
+
+    Isolate  4 workers spawned · ~381ms startup each (spawn + environment, per file)
+             at least ~1.14s faster with isolate: false — reuses workers across files instead of one per file
+
+exit code: 0

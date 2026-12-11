@@ -1,0 +1,4 @@
+$ npm audit
+run at 2026-12-11 19:20:12 +0530 with Node v22.23.5
+found 0 vulnerabilities
+exit code: 0
