@@ -13,6 +13,7 @@ const onError: ErrorRequestHandler = (err, _req, res, _next) => {
 export function createApp(options: Omit<AppDeps, 'now'> & Partial<Pick<AppDeps, 'now'>>) {
   const deps: AppDeps = { now: () => new Date(), ...options };
   const app = express();
+  app.disable('x-powered-by');
   app.use(express.json());
 
   const { authenticate, adminOnly } = authGuards(deps);
