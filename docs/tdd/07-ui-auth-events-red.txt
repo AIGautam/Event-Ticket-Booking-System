@@ -1,0 +1,302 @@
+$ npm test -w frontend -- 
+run at 2026-12-11 11:03:35 +0530
+
+> frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>/frontend
+
+ ❯ tests/events.test.tsx (7 tests | 7 failed) 6076ms
+   ❯ events page (7)
+     × books the chosen quantity, confirms it and reloads seats 1033ms
+     × shows the server error when booking fails 1009ms
+     × does not send a quantity of 0 1008ms
+     × does not send a quantity of 6 1005ms
+     × does not send a quantity of 1.5 1007ms
+     × disables booking for sold-out and started events 1005ms
+     × sends the chosen filters to the search endpoint 6ms
+ ❯ tests/auth.test.tsx (7 tests | 6 failed) 1335ms
+   ❯ authentication screens (7)
+     × sends signed-out visitors to the login form 277ms
+     × logs in and shows the events page 10ms
+     × shows the server message when login fails 6ms
+     × registers a new account 4ms
+     × shows the Admin link to an admin and lets them log out 16ms
+     × returns to login when the server rejects the token 1011ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/auth.test.tsx > authentication screens > sends signed-out visitors to the login form
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Log in"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/auth.test.tsx:9:19
+      7|     mockApi({});
+      8|     renderApp('/');
+      9|     expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheD…
+       |                   ^
+     10|   });
+     11|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/auth.test.tsx > authentication screens > logs in and shows the events page
+TestingLibraryElementError: Unable to find a label with the text of: Email
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/auth.test.tsx:18:26
+     16|     });
+     17|     const ui = renderApp('/login');
+     18|     await ui.type(screen.getByLabelText('Email'), user.email);
+       |                          ^
+     19|     await ui.type(screen.getByLabelText('Password'), 'password123');
+     20|     await ui.click(screen.getByRole('button', { name: 'Log in' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/auth.test.tsx > authentication screens > shows the server message when login fails
+TestingLibraryElementError: Unable to find a label with the text of: Email
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/auth.test.tsx:30:26
+     28|     mockApi({ 'POST /api/auth/login': { status: 401, body: { error: 'I…
+     29|     const ui = renderApp('/login');
+     30|     await ui.type(screen.getByLabelText('Email'), 'x@example.com');
+       |                          ^
+     31|     await ui.type(screen.getByLabelText('Password'), 'wrongpass');
+     32|     await ui.click(screen.getByRole('button', { name: 'Log in' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/auth.test.tsx > authentication screens > registers a new account
+TestingLibraryElementError: Unable to find a label with the text of: Name
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/auth.test.tsx:42:26
+     40|     });
+     41|     const ui = renderApp('/register');
+     42|     await ui.type(screen.getByLabelText('Name'), 'Asha');
+       |                          ^
+     43|     await ui.type(screen.getByLabelText('Email'), user.email);
+     44|     await ui.type(screen.getByLabelText('Password'), 'password123');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/auth.test.tsx > authentication screens > shows the Admin link to an admin and lets them log out
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name "Admin"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/auth.test.tsx:59:19
+     57|     mockApi({ 'GET /api/events/search': { body: [] } });
+     58|     const ui = renderApp('/', admin);
+     59|     expect(screen.getByRole('link', { name: 'Admin' })).toBeInTheDocum…
+       |                   ^
+     60|     await ui.click(screen.getByRole('button', { name: 'Log out' }));
+     61|     expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheD…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/auth.test.tsx > authentication screens > returns to login when the server rejects the token
+TestingLibraryElementError: Unable to find role="heading" and name "Log in"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:67:25
+     65|     mockApi({ 'GET /api/events/search': { status: 401, body: { error: …
+     66|     renderApp('/', user);
+     67|     expect(await screen.findByRole('heading', { name: 'Log in' })).toB…
+       |                         ^
+     68|   });
+     69| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/events.test.tsx > events page > books the chosen quantity, confirms it and reloads seats
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ card tests/events.test.tsx:5:52
+      3| import { event, mockApi, renderApp, user } from './helpers';
+      4|
+      5| const card = async (name: string) => (await screen.findByRole('heading…
+       |                                                    ^
+      6|
+      7| describe('events page', () => {
+ ❯ tests/events.test.tsx:18:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/events.test.tsx > events page > shows the server error when booking fails
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ card tests/events.test.tsx:5:52
+      3| import { event, mockApi, renderApp, user } from './helpers';
+      4|
+      5| const card = async (name: string) => (await screen.findByRole('heading…
+       |                                                    ^
+      6|
+      7| describe('events page', () => {
+ ❯ tests/events.test.tsx:35:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/events.test.tsx > events page > does not send a quantity of 0
+ FAIL  tests/events.test.tsx > events page > does not send a quantity of 6
+ FAIL  tests/events.test.tsx > events page > does not send a quantity of 1.5
+TestingLibraryElementError: Unable to find role="heading" and name "Sample Show"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ card tests/events.test.tsx:5:52
+      3| import { event, mockApi, renderApp, user } from './helpers';
+      4|
+      5| const card = async (name: string) => (await screen.findByRole('heading…
+       |                                                    ^
+      6|
+      7| describe('events page', () => {
+ ❯ tests/events.test.tsx:42:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/events.test.tsx > events page > disables booking for sold-out and started events
+TestingLibraryElementError: Unable to find role="heading" and name "Full House"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ card tests/events.test.tsx:5:52
+      3| import { event, mockApi, renderApp, user } from './helpers';
+      4|
+      5| const card = async (name: string) => (await screen.findByRole('heading…
+       |                                                    ^
+      6|
+      7| describe('events page', () => {
+ ❯ tests/events.test.tsx:60:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/events.test.tsx > events page > sends the chosen filters to the search endpoint
+TestingLibraryElementError: Unable to find a label with the text of: Name
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText ../node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/events.test.tsx:67:26
+     65|     const calls = mockApi({ 'GET /api/events/search': { body: [] } });
+     66|     const ui = renderApp('/', user);
+     67|     await ui.type(screen.getByLabelText('Name'), 'rock');
+       |                          ^
+     68|     await ui.type(screen.getByLabelText('Venue'), 'arena');
+     69|     await ui.type(screen.getByLabelText('Category'), 'Music');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 1 passed (14)
+   Start at  11:03:36
+   Duration  10.20s (tests 76%, environment 16%, setup 4%, import 2%, transform 2%)
+
+    Isolate  2 workers spawned · ~939ms startup each (spawn + environment, per file)
+             at least ~939ms faster with isolate: false — reuses workers across files instead of one per file
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path <repo>/frontend
+npm error workspace frontend@1.0.0
+npm error location <repo>/frontend
+npm error command failed
+npm error command sh -c vitest run
+exit code: 1
