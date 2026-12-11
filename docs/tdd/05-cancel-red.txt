@@ -1,0 +1,212 @@
+$ npm test -w backend -- 
+run at 2026-12-11 11:00:36 +0530
+
+> backend@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>/backend
+
+(node:1752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1766) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1773) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1780) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/cancel.test.ts (9 tests | 9 failed) 2233ms
+   ❯ GET /api/bookings/me (4)
+     × lists the current user’s bookings with event details 355ms
+     × does not show other users’ bookings 358ms
+     × keeps the price paid after the ticket price changes 203ms
+     × requires a token 186ms
+   ❯ POST /api/bookings/:id/cancel (5)
+     × marks the booking cancelled and restores the seats 186ms
+     × only works once 209ms
+     × is refused for another user and for an admin 293ms
+     × is refused once the event has started 234ms
+     × returns 404 for an unknown booking and 401 without a token 208ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cancel.test.ts > GET /api/bookings/me > lists the current user’s bookings with event details
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/cancel.test.ts:26:24
+     24|   it('lists the current user’s bookings with event details', async () …
+     25|     const res = await mine();
+     26|     expect(res.status).toBe(200);
+       |                        ^
+     27|     expect(res.body).toEqual([
+     28|       expect.objectContaining({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/cancel.test.ts > GET /api/bookings/me > does not show other users’ bookings
+AssertionError: expected {} to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+{}
+
+ ❯ tests/cancel.test.ts:39:38
+     37|   it('does not show other users’ bookings', async () => {
+     38|     const other = (await registerUser(ctx, 'other@example.com')).auth;
+     39|     expect((await mine(other)).body).toEqual([]);
+       |                                      ^
+     40|   });
+     41|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/cancel.test.ts > GET /api/bookings/me > keeps the price paid after the ticket price changes
+TypeError: Cannot read properties of undefined (reading 'totalPrice')
+ ❯ tests/cancel.test.ts:47:35
+     45|       .set('Authorization', admin)
+     46|       .send({ ...sampleEvent, price: 99, availableSeats: undefined });
+     47|     expect((await mine()).body[0].totalPrice).toBe(39.98);
+       |                                   ^
+     48|   });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/cancel.test.ts > GET /api/bookings/me > requires a token
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/cancel.test.ts:51:60
+     49|
+     50|   it('requires a token', async () => {
+     51|     expect((await ctx.api.get('/api/bookings/me')).status).toBe(401);
+       |                                                            ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/cancel.test.ts > POST /api/bookings/:id/cancel > marks the booking cancelled and restores the seats
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/cancel.test.ts:58:24
+     56|   it('marks the booking cancelled and restores the seats', async () =>…
+     57|     const res = await cancel();
+     58|     expect(res.status).toBe(200);
+       |                        ^
+     59|     expect(res.body.status).toBe('cancelled');
+     60|     expect(await seatsLeft(ctx, owner, eventId)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/cancel.test.ts > POST /api/bookings/:id/cancel > only works once
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/cancel.test.ts:66:24
+     64|     await cancel();
+     65|     const res = await cancel();
+     66|     expect(res.status).toBe(409);
+       |                        ^
+     67|     expect(res.body.error).toMatch(/already cancelled/i);
+     68|     expect(await seatsLeft(ctx, owner, eventId)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/cancel.test.ts > POST /api/bookings/:id/cancel > is refused for another user and for an admin
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/cancel.test.ts:73:42
+     71|   it('is refused for another user and for an admin', async () => {
+     72|     const other = (await registerUser(ctx, 'other@example.com')).auth;
+     73|     expect((await cancel(other)).status).toBe(403);
+       |                                          ^
+     74|     expect((await cancel(admin)).status).toBe(403);
+     75|     expect(await seatsLeft(ctx, owner, eventId)).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/cancel.test.ts > POST /api/bookings/:id/cancel > is refused once the event has started
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/cancel.test.ts:81:24
+     79|     ctx.setNow(sampleEvent.startsAt);
+     80|     const res = await cancel();
+     81|     expect(res.status).toBe(409);
+       |                        ^
+     82|     expect(res.body.error).toMatch(/started/i);
+     83|     expect(await seatsLeft(ctx, owner, eventId)).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/cancel.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking and 401 without a token
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/cancel.test.ts:88:78
+     86|   it('returns 404 for an unknown booking and 401 without a token', asy…
+     87|     expect((await cancel(owner, 999)).status).toBe(404);
+     88|     expect((await ctx.api.post(`/api/bookings/${bookingId}/cancel`)).s…
+       |                                                                              ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  9 failed | 84 passed (93)
+   Start at  11:00:37
+   Duration  21.24s (tests 94%, import 5%, transform 1%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path <repo>/backend
+npm error workspace backend@1.0.0
+npm error location <repo>/backend
+npm error command failed
+npm error command sh -c vitest run
+exit code: 1
