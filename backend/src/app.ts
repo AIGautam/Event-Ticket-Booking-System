@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from 'express';
 import { authGuards, authRouter } from './auth.js';
+import { bookingRouter } from './bookings.js';
 import { eventRouter } from './events.js';
 import type { AppDeps } from './types.js';
 
@@ -17,6 +18,7 @@ export function createApp(options: Omit<AppDeps, 'now'> & Partial<Pick<AppDeps, 
   const { authenticate, adminOnly } = authGuards(deps);
   app.use('/api/auth', authRouter(deps));
   app.use('/api/events', authenticate, eventRouter(deps, adminOnly));
+  app.use('/api/bookings', authenticate, bookingRouter(deps));
   app.use(onError);
 
   return app;
