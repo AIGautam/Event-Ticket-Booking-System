@@ -7,7 +7,7 @@ import { BookingsPage } from './pages/BookingsPage';
 import { EventsPage } from './pages/EventsPage';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'bg-white/15 text-white' : 'text-indigo-100 hover:bg-white/10'}`;
+  `rounded-lg px-2.5 py-2 text-sm sm:px-3 font-semibold ${isActive ? 'bg-white/15 text-white' : 'text-indigo-100 hover:bg-white/10'}`;
 
 function Layout() {
   const { session, signOut } = useApp();
@@ -19,7 +19,7 @@ function Layout() {
             Marquee
           </Link>
           {session && (
-            <nav className="flex flex-wrap items-center gap-1">
+            <nav className="flex flex-wrap items-center sm:gap-1">
               <NavLink to="/" end className={navClass}>
                 Events
               </NavLink>
@@ -31,7 +31,7 @@ function Layout() {
                   Admin
                 </NavLink>
               )}
-              <button type="button" className="btn text-indigo-100 hover:bg-white/10" onClick={signOut}>
+              <button type="button" className="btn px-2.5 text-indigo-100 hover:bg-white/10 sm:px-4" onClick={signOut}>
                 Log out
               </button>
             </nav>
